@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parcel-schema
+data:
+  init.sql: |
+{{ .Files.Get "init.sql" | indent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcel-db
+spec:
+  clusterIP: None
+  selector: {app: parcel-db}
+  ports: [{name: postgres, port: 5432, targetPort: postgres}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: parcel-db
+spec:
+  replicas: 1
+  serviceName: parcel-db
+  selector:
+    matchLabels: {app: parcel-db}
+  template:
+    metadata:
+      labels: {app: parcel-db}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 70
+        runAsGroup: 70
+        runAsNonRoot: true
+        fsGroup: 70
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: postgres
+          image: {{ .Values.postgresImage | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          ports: [{name: postgres, containerPort: 5432}]
+          env:
+            - {name: POSTGRES_DB, value: parcel}
+            - {name: PGDATA, value: /var/lib/postgresql/data/store}
+            {{- range $key, $name := dict "admin" "POSTGRES_PASSWORD" "api" "API_PASSWORD" "worker" "WORKER_PASSWORD" "scaler" "SCALER_PASSWORD" }}
+            - name: {{ $name }}
+              valueFrom:
+                secretKeyRef: {name: {{ $.Values.credentialSecret }}, key: {{ $key }}}
+            {{- end }}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "parcel"]}
+            periodSeconds: 3
+            timeoutSeconds: 2
+          resources:
+            {{- toYaml .Values.resources.db | nindent 12 }}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: schema, mountPath: /docker-entrypoint-initdb.d, readOnly: true}
+      volumes:
+        - name: schema
+          configMap: {name: parcel-schema}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests: {storage: {{ .Values.storage }}}

@@ -1,0 +1,70 @@
+{{- range $role := list "web" "api" "worker" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-{{ $role }}
+  labels: {app: parcel-{{ $role }}}
+spec:
+  {{- if eq $role "web" }}
+  replicas: 2
+  {{- end }}
+  selector:
+    matchLabels: {app: parcel-{{ $role }}}
+  template:
+    metadata:
+      labels: {app: parcel-{{ $role }}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      {{- if and (eq $role "worker") $.Values.worker.dedicatedPool }}
+      nodeSelector: {parcel.dev/pool: workers}
+      tolerations:
+        - {key: parcel.dev/pool, operator: Equal, value: workers, effect: NoSchedule}
+      {{- end }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: parcel-{{ $role }}}
+      containers:
+        - name: {{ $role }}
+          image: {{ $.Values.image | quote }}
+          imagePullPolicy: {{ $.Values.pullPolicy }}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+          resources:
+            {{- index $.Values.resources $role | toYaml | nindent 12 }}
+          env:
+            - {name: ROLE, value: {{ $role | quote }}}
+            {{- if eq $role "web" }}
+            - {name: UPSTREAM, value: "http://parcel-api:8080"}
+            {{- else }}
+            - {name: DB_HOST, value: "parcel-db:5432"}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: {{ $.Values.credentialSecret }}, key: {{ $role }}}
+            {{- end }}
+          {{- if ne $role "worker" }}
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 2
+          {{- end }}
+{{- if ne $role "worker" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcel-{{ $role }}
+spec:
+  selector: {app: parcel-{{ $role }}}
+  ports: [{name: http, port: 8080, targetPort: http}]
+{{- end }}
+{{- end }}

@@ -1,0 +1,72 @@
+{{- if or (lt (int .Values.api.min) 2) (lt (int .Values.api.max) (int .Values.api.min)) (lt (int .Values.worker.jobsPerReplica) 1) (lt (int .Values.worker.max) 1) }}
+{{- fail "Invalid scaling bounds. API needs at least two replicas and worker targets must be positive." }}
+{{- end }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: parcel-api
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: parcel-api}
+  minReplicas: {{ .Values.api.min }}
+  maxReplicas: {{ .Values.api.max }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.api.utilization }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 30
+    scaleUp:
+      stabilizationWindowSeconds: 0
+---
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: parcel-api
+spec:
+  targetRef: {apiVersion: apps/v1, kind: Deployment, name: parcel-api}
+  updatePolicy:
+    updateMode: "Off"
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: parcel-depth
+spec:
+  secretTargetRef:
+    - parameter: password
+      name: {{ .Values.credentialSecret }}
+      key: scaler
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: parcel-worker
+spec:
+  scaleTargetRef:
+    name: parcel-worker
+  pollingInterval: 5
+  cooldownPeriod: {{ .Values.worker.cooldown }}
+  minReplicaCount: 0
+  maxReplicaCount: {{ .Values.worker.max }}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 20
+  triggers:
+    - type: postgresql
+      authenticationRef:
+        name: parcel-depth
+      metadata:
+        host: parcel-db.{{ .Release.Namespace }}.svc.cluster.local
+        port: "5432"
+        userName: parcel_scaler
+        dbName: parcel
+        sslmode: disable
+        query: SELECT depth FROM pending_count
+        targetQueryValue: {{ .Values.worker.jobsPerReplica | quote }}
+        activationTargetQueryValue: "0"
