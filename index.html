@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel · Dispatch board</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f3f7ff;background:#091423;font:16px/1.5 system-ui,sans-serif}
+main{max-width:950px;margin:6vh auto;padding:24px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid #28405b;padding-bottom:20px;color:#61eacb;letter-spacing:.15em;font-weight:700}
+#status{font:14px system-ui;letter-spacing:0;color:#acbfd5}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.05em;margin:44px 0 0;line-height:1.2}
+p{color:#acbfd5;margin:10px 0 24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:12px}
+article,.panel{background:#11243b;border:1px solid #29425e;border-radius:18px;padding:22px;color:#bdcfe7}
+b{font-size:38px;display:block;color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#pending{color:#ffce83}#done{color:#61eacb}.panel{margin-top:16px}progress{width:100%;height:18px;accent-color:#4adaaf}
+button{background:#61eacb;color:#071627;border:0;border-radius:9px;font-size:16px;font-weight:700;padding:14px 22px;cursor:pointer}
+button:disabled{opacity:.55}button:focus-visible{outline:3px solid white;outline-offset:4px}
+small{display:block;color:#a8bbd6;margin-top:24px}#answer{overflow-wrap:anywhere;font-size:14px}
+</style>
+<main>
+<header>PARCEL / 08 <span role="status" id="status">Connecting…</span></header>
+<h1>Dispatch board</h1>
+<p>Send a batch to the queue and watch workers complete each order.</p>
+<section>
+<article>Orders received<b id="total">—</b></article><article>Waiting<b id="pending">—</b></article>
+<article>Completed<b id="done">—</b></article><article>Workers seen<b id="workers">—</b></article>
+</section>
+<div class="panel">
+<div class="line"><strong>Completion</strong><span id="percent">—</span></div>
+<progress id="bar" aria-label="Completed orders" max="100" value="0"></progress>
+<p>Workers can scale to zero when the queue is empty. A new batch may take a few seconds to start.</p>
+<div class="line"><button type="button" id="add" disabled>Queue 100 orders</button><span id="answer" role="status"></span></div>
+</div>
+<small>All batches since database initialization · Workers seen counts distinct processors that committed work. Check Kubernetes for current replicas.</small>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let retry=null
+async function refresh(){
+ try{
+  const r=await fetch('/api/stats',{cache:'no-store'})
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  for(const key of ['total','pending','done','workers'])el(key).textContent=data[key].toLocaleString()
+  const rate=data.total?100*data.done/data.total:0
+  el('bar').value=rate
+  el('percent').textContent=rate.toFixed(1)+'%'
+  el('status').textContent='Updated '+new Date().toLocaleTimeString()
+ }catch{el('status').textContent='Offline · retrying'}
+}
+el('add').onclick=async()=>{
+ const button=el('add')
+ button.disabled=true
+ retry=retry||crypto.randomUUID()
+ try{
+  const r=await fetch('/api/batches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:retry,quantity:100})})
+  if(!r.ok)throw Error()
+  el('answer').textContent='Batch accepted · '+retry.slice(0,8)
+  retry=null
+  button.textContent='Queue 100 orders'
+  await refresh()
+ }catch{el('answer').textContent='Request failed. Retry with the same batch ID.';button.textContent='Retry batch'}
+ finally{button.disabled=false}
+}
+el('add').disabled=false
+refresh()
+setInterval(refresh,2000)
+</script>
+</html>

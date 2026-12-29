@@ -1,0 +1,8 @@
+.lab/
+.venv/
+__pycache__/
+*.pyc
+*.kubeconfig
+*.pem
+.env
+*.tgz

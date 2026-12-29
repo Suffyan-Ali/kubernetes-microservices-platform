@@ -1,0 +1,28 @@
+# Use one release per namespace. lab.py sets a unique application image.
+image: parcel.local/app:dev
+pullPolicy: Never
+postgresImage: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+credentialSecret: parcel-credentials
+storage: 1Gi
+api:
+  min: 2
+  max: 6
+  utilization: 55
+worker:
+  max: 4
+  jobsPerReplica: 30
+  cooldown: 30
+  dedicatedPool: false
+resources:
+  web:
+    requests: {cpu: 50m, memory: 32Mi}
+    limits: {cpu: 500m, memory: 128Mi}
+  api:
+    requests: {cpu: 50m, memory: 32Mi}
+    limits: {cpu: 400m, memory: 128Mi}
+  worker:
+    requests: {cpu: 50m, memory: 32Mi}
+    limits: {cpu: 250m, memory: 96Mi}
+  db:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: 500m, memory: 384Mi}

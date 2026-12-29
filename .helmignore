@@ -1,0 +1,16 @@
+.github/
+.git/
+.lab/
+.venv/
+__pycache__/
+docs/
+eks/
+*.go
+*.py
+*.sh
+go.*
+*.js
+*.html
+Dockerfile
+requirements.txt
+*.tgz

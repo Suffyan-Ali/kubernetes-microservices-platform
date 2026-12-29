@@ -1,0 +1,7 @@
+apiVersion: v2
+name: parcel
+description: Order processing with independent HTTP and queue autoscaling
+version: 1.0.0
+appVersion: "1.0.0"
+type: application
+kubeVersion: ">=1.32.0-0"
