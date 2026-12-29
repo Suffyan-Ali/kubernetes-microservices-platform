@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 803" width="1200" height="803" role="img"><title>Independent scaling decisions</title>
+<rect x="0" y="0" width="1200" height="803" rx="15" fill="#081529" stroke="none" stroke-width="1.7"/>
+<text x="42" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#49e0c4" font-weight="700" text-anchor="start" letter-spacing="2">08  /  PARCEL     +     KUBERNETES</text>
+<text x="1158" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b6c8dc" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI   /   02</text>
+<text x="40" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#eff6ff" font-weight="700" text-anchor="start" letter-spacing="0">Independent scaling decisions</text>
+<text x="42" y="147" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#b6c8dc" font-weight="400" text-anchor="start" letter-spacing="0">CPU drives the API replica count. Queue depth controls the worker pool. VPA supplies sizing advice.</text>
+<rect x="40" y="180" width="1120" height="184" rx="18" fill="#0e2035" stroke="#32445e" stroke-width="1.7"/>
+<text x="62" y="216" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#86beff" font-weight="700" text-anchor="start" letter-spacing="1">01     HTTP TRAFFIC</text>
+<rect x="72" y="243" width="268" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="206.0" y="280" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">Metrics Server</text>
+<text x="206.0" y="311" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">CPU per API Pod</text>
+<rect x="457" y="243" width="280" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="597.0" y="280" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">API HPA</text>
+<text x="597.0" y="311" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">55% of CPU request</text>
+<rect x="855" y="243" width="272" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="991.0" y="280" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">API Deployment</text>
+<text x="991.0" y="311" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">2 to 6 replicas</text>
+<path d="M340 289 L457 289" stroke="#86beff" stroke-width="2.8" fill="none"/>
+<path d="M457 289 l-9 -6 v12 Z" fill="#86beff"/>
+<path d="M737 289 L855 289" stroke="#86beff" stroke-width="2.8" fill="none"/>
+<path d="M855 289 l-9 -6 v12 Z" fill="#86beff"/>
+<text x="398" y="274" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#86beff" font-weight="600" text-anchor="middle" letter-spacing="0">metric</text>
+<text x="795" y="274" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#86beff" font-weight="600" text-anchor="middle" letter-spacing="0">scale</text>
+<rect x="40" y="390" width="1120" height="184" rx="18" fill="#0e2035" stroke="#32445e" stroke-width="1.7"/>
+<text x="62" y="426" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#49e0c4" font-weight="700" text-anchor="start" letter-spacing="1">02     ASYNCHRONOUS WORK</text>
+<rect x="72" y="453" width="268" height="92" rx="15" fill="#132941" stroke="#49e0c4" stroke-width="1.7"/>
+<text x="206.0" y="490" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#49e0c4" font-weight="700" text-anchor="middle" letter-spacing="0">PostgreSQL view</text>
+<text x="206.0" y="521" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">Unfinished orders</text>
+<rect x="457" y="453" width="280" height="92" rx="15" fill="#132941" stroke="#49e0c4" stroke-width="1.7"/>
+<text x="597.0" y="490" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#49e0c4" font-weight="700" text-anchor="middle" letter-spacing="0">KEDA + HPA</text>
+<text x="597.0" y="521" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">30 orders per worker</text>
+<rect x="855" y="453" width="272" height="92" rx="15" fill="#132941" stroke="#49e0c4" stroke-width="1.7"/>
+<text x="991.0" y="490" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#49e0c4" font-weight="700" text-anchor="middle" letter-spacing="0">Worker Deployment</text>
+<text x="991.0" y="521" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">0 to 4 replicas</text>
+<path d="M340 499 L457 499" stroke="#49e0c4" stroke-width="2.8" fill="none"/>
+<path d="M457 499 l-9 -6 v12 Z" fill="#49e0c4"/>
+<path d="M737 499 L855 499" stroke="#49e0c4" stroke-width="2.8" fill="none"/>
+<path d="M855 499 l-9 -6 v12 Z" fill="#49e0c4"/>
+<text x="398" y="484" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#49e0c4" font-weight="600" text-anchor="middle" letter-spacing="0">metric</text>
+<text x="795" y="484" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#49e0c4" font-weight="600" text-anchor="middle" letter-spacing="0">scale</text>
+<rect x="40" y="604" width="524" height="161" rx="18" fill="#0e2035" stroke="#32445e" stroke-width="1.7"/>
+<text x="62" y="640" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#ffd184" font-weight="700" text-anchor="start" letter-spacing="1">03     RESOURCE RECOMMENDATIONS</text>
+<text x="62" y="685" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#eff6ff" font-weight="700" text-anchor="start" letter-spacing="0">VPA watches the API in Off mode.</text>
+<text x="62" y="725" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#b6c8dc" font-weight="400" text-anchor="start" letter-spacing="0">An engineer reviews CPU and memory targets.</text>
+<rect x="586" y="604" width="574" height="161" rx="18" fill="#0e2035" stroke="#32445e" stroke-width="1.7"/>
+<text x="608" y="640" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#ffd184" font-weight="700" text-anchor="start" letter-spacing="1">04     OPTIONAL EKS CAPACITY</text>
+<text x="608" y="685" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#eff6ff" font-weight="700" text-anchor="start" letter-spacing="0">Karpenter can add worker nodes.</text>
+<text x="608" y="725" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#b6c8dc" font-weight="400" text-anchor="start" letter-spacing="0">Only for matching Pods that cannot be scheduled.</text>
+</svg>

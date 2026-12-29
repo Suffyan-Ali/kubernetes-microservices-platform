@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 762" width="1200" height="762" role="img"><title>From order submission to dispatch</title>
+<rect x="0" y="0" width="1200" height="762" rx="15" fill="#081529" stroke="none" stroke-width="1.7"/>
+<text x="42" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#49e0c4" font-weight="700" text-anchor="start" letter-spacing="2">08  /  PARCEL     +     KUBERNETES</text>
+<text x="1158" y="48" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b6c8dc" font-weight="700" text-anchor="end" letter-spacing="1">SUFFYAN ALI   /   01</text>
+<text x="40" y="107" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#eff6ff" font-weight="700" text-anchor="start" letter-spacing="0">From order submission to dispatch</text>
+<text x="42" y="147" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#b6c8dc" font-weight="400" text-anchor="start" letter-spacing="0">The API records a batch once. Workers claim different rows and commit their results independently.</text>
+<rect x="40" y="186" width="1120" height="409" rx="18" fill="#0e2035" stroke="#32445e" stroke-width="1.7"/>
+<text x="62" y="222" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#49e0c4" font-weight="700" text-anchor="start" letter-spacing="1">LOCAL CLIENT     /     SERVICES IN THE PARCEL NAMESPACE</text>
+<rect x="73" y="261" width="256" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="201.0" y="298" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">Web frontend</text>
+<text x="201.0" y="329" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">2 Pods · port 8080</text>
+<rect x="463" y="261" width="260" height="92" rx="15" fill="#132941" stroke="#49e0c4" stroke-width="1.7"/>
+<text x="593.0" y="298" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#49e0c4" font-weight="700" text-anchor="middle" letter-spacing="0">Order API</text>
+<text x="593.0" y="329" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">2–6 Pods · port 8080</text>
+<rect x="863" y="261" width="262" height="92" rx="15" fill="#132941" stroke="#ffd184" stroke-width="1.7"/>
+<text x="994.0" y="298" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#ffd184" font-weight="700" text-anchor="middle" letter-spacing="0">PostgreSQL</text>
+<text x="994.0" y="329" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">1 Pod · port 5432</text>
+<path d="M329 306 L463 306" stroke="#86beff" stroke-width="2.8" fill="none"/>
+<path d="M463 306 l-9 -6 v12 Z" fill="#86beff"/>
+<text x="396" y="292" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#86beff" font-weight="600" text-anchor="middle" letter-spacing="0">/api</text>
+<path d="M723 306 L863 306" stroke="#49e0c4" stroke-width="2.8" fill="none"/>
+<path d="M863 306 l-9 -6 v12 Z" fill="#49e0c4"/>
+<text x="793" y="292" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#49e0c4" font-weight="600" text-anchor="middle" letter-spacing="0">insert</text>
+<rect x="863" y="458" width="262" height="92" rx="15" fill="#132941" stroke="#ffd184" stroke-width="1.7"/>
+<text x="994.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#ffd184" font-weight="700" text-anchor="middle" letter-spacing="0">Volume claim</text>
+<text x="994.0" y="526" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">1 GiB · single writer</text>
+<path d="M995 353 L995 458" stroke="#ffd184" stroke-width="2.8" fill="none"/>
+<path d="M995 458 l-6 -9 h12 Z" fill="#ffd184"/>
+<text x="1056" y="410" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#ffd184" font-weight="600" text-anchor="middle" letter-spacing="0">persist</text>
+<rect x="463" y="458" width="260" height="92" rx="15" fill="#132941" stroke="#49e0c4" stroke-width="1.7"/>
+<text x="593.0" y="495" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#49e0c4" font-weight="700" text-anchor="middle" letter-spacing="0">Workers</text>
+<text x="593.0" y="526" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">0–4 Pods · no Service</text>
+<polyline points="723,505 797,505 797,335 863,335" stroke="#49e0c4" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path d="M797 335 L863 335" stroke="#49e0c4" stroke-width="2.8" fill="none"/>
+<path d="M863 335 l-9 -6 v12 Z" fill="#49e0c4"/>
+<text x="781" y="410" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#49e0c4" font-weight="600" text-anchor="end" letter-spacing="0">claim</text>
+<text x="781" y="432" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#49e0c4" font-weight="600" text-anchor="end" letter-spacing="0">and commit</text>
+<rect x="73" y="458" width="256" height="92" rx="15" fill="#132941" stroke="#86beff" stroke-width="1.7"/>
+<text x="201" y="495" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#86beff" font-weight="700" text-anchor="middle" letter-spacing="0">Browser or k6</text>
+<text x="201" y="525" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#eff6ff" font-weight="400" text-anchor="middle" letter-spacing="0">Local port forward</text>
+<path d="M201 458 L201 353" stroke="#86beff" stroke-width="2.8" fill="none"/>
+<path d="M201 353 l-6 9 h12 Z" fill="#86beff"/>
+<text x="252" y="410" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#86beff" font-weight="600" text-anchor="middle" letter-spacing="0">HTTP</text>
+<rect x="40" y="622" width="1120" height="106" rx="15" fill="#12273f" stroke="none" stroke-width="1.7"/>
+<text x="65" y="665" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#ffd184" font-weight="700" text-anchor="start" letter-spacing="0">On retry</text>
+<text x="246" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#eff6ff" font-weight="400" text-anchor="start" letter-spacing="0">A repeated batch ID and quantity reuse the original orders. A conflict returns HTTP 409.</text>
+<text x="65" y="702" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#49e0c4" font-weight="700" text-anchor="start" letter-spacing="0">On failure</text>
+<text x="246" y="702" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#eff6ff" font-weight="400" text-anchor="start" letter-spacing="0">If a worker loses its session before commit, the row lock is released for another worker.</text>
+</svg>
