@@ -1,0 +1,58 @@
+name: Autoscaling verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: parcel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Prepare pinned tools and Python packages
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check -r requirements.txt
+          bash tools.sh
+      - name: Check the application, Helm chart and autoscaling schemas
+        run: |
+          source .venv/bin/activate
+          bash check.sh
+      - name: Exercise concurrent retries and database permissions
+        run: |
+          source .venv/bin/activate
+          bash database-test.sh
+      - name: Deploy Metrics Server, KEDA, VPA and Parcel on kind
+        run: .venv/bin/python -u lab.py up
+      - name: Check disruption budgets, k6 traffic, queue recovery and scale-in
+        run: .venv/bin/python -u lab.py test
+      - name: Report observations
+        if: always()
+        run: |
+          if test -f .lab/results.md; then cat .lab/results.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Diagnose failed checks
+        if: failure()
+        run: |
+          if test -f .lab/config; then
+            .venv/bin/python lab.py k get pods -A -o wide || true
+            .venv/bin/python lab.py k -n parcel get hpa,vpa,pdb,scaledobject,deployments -o wide || true
+            .venv/bin/python lab.py k -n parcel describe scaledobject parcel-worker || true
+            .venv/bin/python lab.py k get events -A --sort-by=.metadata.creationTimestamp | tail -40 || true
+          fi
+      - name: Remove the disposable cluster
+        if: always()
+        run: |
+          if test -f .lab/cluster; then .venv/bin/python lab.py down; fi
